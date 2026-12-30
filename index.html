@@ -542,7 +542,7 @@ footer{padding:36px 20px 100px}
 .case-steps{grid-template-columns:1fr 1fr}
 }
 [onclick*="case1"],[onclick*="case6"],[data-filter="prosthetics"]{display:none!important}</style><style>
-.winter{position:absolute;inset:0 0 0 50%;overflow:hidden;pointer-events:none;z-index:2;color:white;opacity:.72}
+.winter{position:absolute;inset:0 0 0 50%;overflow:hidden;pointer-events:none;z-index:2;color:white;opacity:.92}
 .winter span{position:absolute;text-shadow:0 1px 5px #64452e55}
 @media(prefers-reduced-motion:no-preference){
  .winter span{animation:drift 17s linear infinite}
@@ -575,6 +575,27 @@ section[id]{scroll-margin-top:85px}
  .svc-desc,.svc-price{grid-column:2;margin:0}
  .svc-desc{font-size:13px;line-height:1.45}
  .svc-price{padding-top:3px}
+}
+
+.holiday-tree{position:absolute;width:clamp(110px,13vw,205px);bottom:3%;right:2%;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 9px #30221740)}
+.bulb{filter:drop-shadow(0 0 4px #ffce51)}
+@media(prefers-reduced-motion:no-preference){.bulb{animation:glow 2s ease-in-out infinite alternate}@keyframes glow{from{opacity:.42}to{opacity:1}}}
+.festive .doc-modal-photo{position:relative;overflow:hidden}
+.festive :is(.doc-photo,.doc-modal-photo,.hero-right)::after{
+ content:"";position:absolute;pointer-events:none;z-index:1;left:var(--hx,55%);top:var(--hy,0%);width:var(--hw,55%);aspect-ratio:1.6;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x2%3D%22.8%22%20y2%3D%22.6%22%3E%3Cstop%20stop-color%3D%22%23ff6152%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23d71e32%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23960c26%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23fff9eb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dfcbb9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23r)%22%20d%3D%22M12%2072Q20%2038%2062%2013Q89%20-3%20115%2013Q136%2024%20146%2055L134%2061Q119%2040%20104%2039L114%2079Z%22%2F%3E%3Cpath%20fill%3D%22%23840e24%22%20opacity%3D%22.55%22%20d%3D%22M104%2039Q97%2031%2098%2021Q90%2042%20110%2064Z%22%2F%3E%3Cpath%20fill%3D%22%23ff9270%22%20opacity%3D%22.44%22%20d%3D%22M24%2059Q43%2030%2079%2018Q44%2040%2042%2058Z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M11%2061Q57%2049%20112%2066Q123%2066%20121%2078Q122%2096%20108%2093Q60%2076%2012%2086Q1%2088%203%2073Q2%2064%2011%2061%22%2F%3E%3Ccircle%20fill%3D%22url(%23w)%22%20cx%3D%22142%22%20cy%3D%2261%22%20r%3D%2216%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+ transform:translateX(-50%) rotate(var(--tilt,-9deg));filter:drop-shadow(0 3px 3px #37102135)
+}
+.festive .doc-photo img{object-position:center top}
+.festive .hero-right{--hw:min(41%,31vh);--hy:0%;--hx:53%}
+.festive .doc-modal-photo{--hw:min(52%,185px)}
+.festive [onclick*="rakhmatulina"] .doc-photo,.festive [data-doctor="rakhmatulina"]{--hx:51%;--hy:4%;--hw:52%;--tilt:-6deg}
+.festive [onclick*="bukin"] .doc-photo,.festive [data-doctor="bukin"]{--tilt:5deg;--hx:54%}
+.festive [onclick*="mikhaleva"] .doc-photo,.festive [data-doctor="mikhaleva"]{--tilt:-12deg;--hx:54%}
+@media(max-width:768px){
+ .holiday-tree{top:9%;left:2%;width:clamp(74px,23vw,115px);bottom:auto}
+ .festive .hero-right{--hw:min(47%,23vh);--hy:1%}
+ .festive .doc-modal-photo{--hw:min(48%,148px)}
 }
 </style></head><body>
   <!-- WHATSAPP -->
@@ -648,12 +669,21 @@ section[id]{scroll-margin-top:85px}
 (() => {
   const now = Date.now();
   if (now < Date.parse('2026-12-30T00:00:00+03:00') || now >= Date.parse('2027-01-15T00:00:00+03:00')) return;
+  document.documentElement.classList.add('festive');
+  document.currentScript.insertAdjacentHTML('afterend',`<svg class="holiday-tree" aria-hidden="true" viewBox="0 0 180 230"><defs><linearGradient id="spruce"><stop stop-color="#123e33"/><stop offset=".5" stop-color="#287054"/><stop offset="1" stop-color="#0b382e"/></linearGradient><radialGradient id="bauble" cx=".3" cy=".24" r=".8"><stop stop-color="#fff5ce"/><stop offset=".33" stop-color="#f34237"/><stop offset="1" stop-color="#98142a"/></radialGradient></defs>
+<path fill="#85503b" d="M81 171h18v42H81z"/>
+<g transform="translate(90 107) scale(1 1)"><path fill="url(#spruce)" d="M0 0Q-28 55-78 85Q-59 94-36 88Q-22 98 0 91Q26 99 42 88Q63 94 78 85Q32 61 0 0"/><path fill="#fff9ef" d="M-78 85Q-58 87-35 79Q-21 91 0 82Q27 92 42 80Q60 89 78 85Q63 96 42 88Q26 99 0 91Q-22 98-36 88Q-59 94-78 85"/></g><g transform="translate(90 66) scale(0.7899999999999999 1)"><path fill="url(#spruce)" d="M0 0Q-28 55-78 85Q-59 94-36 88Q-22 98 0 91Q26 99 42 88Q63 94 78 85Q32 61 0 0"/><path fill="#fff9ef" d="M-78 85Q-58 87-35 79Q-21 91 0 82Q27 92 42 80Q60 89 78 85Q63 96 42 88Q26 99 0 91Q-22 98-36 88Q-59 94-78 85"/></g><g transform="translate(90 25) scale(0.58 1)"><path fill="url(#spruce)" d="M0 0Q-28 55-78 85Q-59 94-36 88Q-22 98 0 91Q26 99 42 88Q63 94 78 85Q32 61 0 0"/><path fill="#fff9ef" d="M-78 85Q-58 87-35 79Q-21 91 0 82Q27 92 42 80Q60 89 78 85Q63 96 42 88Q26 99 0 91Q-22 98-36 88Q-59 94-78 85"/></g>
+<path d="M64 76Q84 86 119 74M49 122Q85 132 131 111M31 169Q86 178 148 154" stroke="#fdd389" fill="none" stroke-width="2"/>
+<circle class="bulb" style="animation-delay:-0s" cx="65" cy="77" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0.5s" cx="83" cy="80" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1s" cx="103" cy="78" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1.5s" cx="118" cy="74" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0s" cx="51" cy="122" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0.5s" cx="73" cy="125" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1s" cx="94" cy="122" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1.5s" cx="111" cy="118" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0s" cx="131" cy="111" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0.5s" cx="32" cy="169" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1s" cx="52" cy="170" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1.5s" cx="74" cy="169" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0s" cx="98" cy="167" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-0.5s" cx="121" cy="163" r="3.3" fill="#fff4b0"/><circle class="bulb" style="animation-delay:-1s" cx="146" cy="155" r="3.3" fill="#fff4b0"/>
+<circle cx="89" cy="60" r="7" fill="url(#bauble)"/><circle cx="76" cy="99" r="7" fill="url(#bauble)"/><circle cx="111" cy="101" r="7" fill="url(#bauble)"/><circle cx="61" cy="147" r="7" fill="url(#bauble)"/><circle cx="94" cy="140" r="7" fill="url(#bauble)"/><circle cx="128" cy="146" r="7" fill="url(#bauble)"/><circle cx="84" cy="184" r="7" fill="url(#bauble)"/>
+<path fill="#ffcd60" stroke="#fff1bc" stroke-width="2" d="M90 3l6 14 16 1-12 11 4 15-14-8-14 8 4-15-12-11 16-1z"/>
+<path fill="#bc1833" d="M42 192h49v31H42z"/><path fill="#f3b84e" d="M93 184h36v39H93z"/><path stroke="#fff0b7" stroke-width="5" d="M66 192v31m45-39v39M42 201h49m2-7h36"/></svg>`);
   const snow = document.createElement('div');
   snow.className = 'winter';
   snow.setAttribute('aria-hidden','true');
-  for (let i=0; i<16; i++) {
+  for (let i=0; i<32; i++) {
     const flake = document.createElement('span');
-    flake.textContent = i%3 ? '·' : '❄';
+    flake.textContent = i%2 ? '•' : '❄';
     flake.style.cssText = 'left:'+((i*37)%95+2)+'%;top:'+((i*23)%74)+'%;font-size:'+(12+i%5*3)+'px;animation-delay:-'+i+'s';
     snow.append(flake);
   }
@@ -2672,7 +2702,8 @@ function openDocModal(key){
   const d=docData[key];
   if(!d)return;
   const photoEl=document.getElementById('docModalPhoto');
-  photoEl.style.backgroundPosition=key==='rakhmatulina'?'center 32%':'';
+  photoEl.dataset.doctor=key;
+  photoEl.style.backgroundPosition=document.documentElement.classList.contains('festive')?'center top':key==='rakhmatulina'?'center 32%':'';
   if(d.photo){
     photoEl.style.backgroundImage=`url('${tzr(d.photo)}')`;
     photoEl.textContent='';
