@@ -541,7 +541,42 @@ footer{padding:36px 20px 100px}
 @media(max-width:768px){.case-story{grid-template-columns:1fr}
 .case-steps{grid-template-columns:1fr 1fr}
 }
-[onclick*="case1"],[onclick*="case6"],[data-filter="prosthetics"]{display:none!important}</style></head><body>
+[onclick*="case1"],[onclick*="case6"],[data-filter="prosthetics"]{display:none!important}</style><style>
+.winter{position:absolute;inset:0 0 0 50%;overflow:hidden;pointer-events:none;z-index:2;color:white;opacity:.72}
+.winter span{position:absolute;text-shadow:0 1px 5px #64452e55}
+@media(prefers-reduced-motion:no-preference){
+ .winter span{animation:drift 17s linear infinite}
+ @keyframes drift{0%{translate:0 -8vh;opacity:0}20%,75%{opacity:.9}100%{translate:24px 24vh;opacity:0}}
+}
+section[id]{scroll-margin-top:85px}
+.svc{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.svc-name,.svc-modal-title{overflow-wrap:anywhere;hyphens:auto}
+.svc-price{margin-top:auto;font-size:15px;font-weight:600;white-space:nowrap}
+.svc-modal-close{width:44px;height:44px}
+.svc:focus-visible{outline:2px solid var(--brown);outline-offset:-3px}
+@media(max-width:768px){
+ .winter{inset:0 0 62%}
+ .section{padding:36px 18px}
+ .hero-desc{color:#ffffffe6;line-height:1.5;margin-bottom:16px}
+ .hero-left{padding-bottom:28px}
+ .svc-modal{max-height:88dvh;padding:24px 18px}
+ .svc-modal-title{padding-right:30px}
+ .svc-modal-includes div{line-height:1.5}
+ .promo-card{padding:20px;border-radius:14px}
+ .mob-cta-fixed{bottom:calc(12px + env(safe-area-inset-bottom))}
+ input,select,textarea{font-size:16px!important}
+}
+@media(max-width:600px){
+ .services-grid{grid-template-columns:1fr;border-radius:16px;overflow:hidden}
+ .services-grid .svc{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;row-gap:5px;padding:16px 14px;border:0;border-bottom:1px solid var(--beige);align-items:center;text-align:left}
+ .services-grid .svc:last-child{border:0}
+ .svc-icon{width:32px;height:32px;margin:0;grid-row:1}
+ .svc-name{font-size:18px;line-height:1.2;margin:0}
+ .svc-desc,.svc-price{grid-column:2;margin:0}
+ .svc-desc{font-size:13px;line-height:1.45}
+ .svc-price{padding-top:3px}
+}
+</style></head><body>
   <!-- WHATSAPP -->
 <a href="https://wa.me/79859335251?text=Здравствуйте!%20Хочу%20записаться%20на%20приём" target="_blank" class="whatsapp-fab" aria-label="Написать в WhatsApp">
 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -550,7 +585,7 @@ footer{padding:36px 20px 100px}
 </svg>
 </a>
 <!-- FLOATING CTA (мобиль) -->
-<a href="https://n1067541.yclients.com" target="_blank" class="mob-cta-fixed" id="mobCtaFixed"> 🦷 Записаться — консультация бесплатно </a>
+<a href="https://n1067541.yclients.com" target="_blank" class="mob-cta-fixed" id="mobCtaFixed"> Записаться на приём </a>
 <!-- PRELOADER -->
 <div id="preloader">
 <div class="pl-logo">Твой Зубной</div>
@@ -596,7 +631,7 @@ footer{padding:36px 20px 100px}
 </div>
 </div>
 <a href="#team">Врачи</a>
-<a href="#promo">Цены</a>
+<a href="#services">Цены</a>
 <a href="#promo">Акции</a>
 <a href="#reviews">Отзывы</a>
 <a href="#contacts">Контакты</a>
@@ -609,6 +644,22 @@ footer{padding:36px 20px 100px}
 </header>
 <!-- HERO SLIDER -->
 <section class="hero">
+<script>
+(() => {
+  const now = Date.now();
+  if (now < Date.parse('2026-12-30T00:00:00+03:00') || now >= Date.parse('2027-01-15T00:00:00+03:00')) return;
+  const snow = document.createElement('div');
+  snow.className = 'winter';
+  snow.setAttribute('aria-hidden','true');
+  for (let i=0; i<16; i++) {
+    const flake = document.createElement('span');
+    flake.textContent = i%3 ? '·' : '❄';
+    flake.style.cssText = 'left:'+((i*37)%95+2)+'%;top:'+((i*23)%74)+'%;font-size:'+(12+i%5*3)+'px;animation-delay:-'+i+'s';
+    snow.append(flake);
+  }
+  document.currentScript.parentElement.append(snow);
+})();
+</script>
 <!-- Яндекс бейдж — позиционируется относительно .hero -->
 <a href="#reviews" class="hero-rating" title="Хорошее место 2026 — Яндекс Карты">
 <img loading="lazy" decoding="async" src="https://i.ibb.co/PZ5q9pT5/photo-2026-06-18-01-37-47.jpg" alt="Хорошее место 2026 Яндекс">
@@ -622,8 +673,8 @@ footer{padding:36px 20px 100px}
 <div class="hero-card">
 <div class="hc-icon">🦷</div>
 <div>
-<div class="hc-text">Консультация бесплатно</div>
-<div class="hc-sub">Первичный приём</div>
+<div class="hc-text">Запись онлайн</div>
+<div class="hc-sub">Выберите время</div>
 </div>
 </div>
 <div class="hero-card">
@@ -663,17 +714,17 @@ footer{padding:36px 20px 100px}
 <div class="hero-slide active" data-slide="0">
 <div class="hero-badge">
 <div class="hero-badge-dot"></div>
-<div class="hero-badge-text">Принимаем ежедневно с 9:00</div>
+<div class="hero-badge-text">Пн–Пт · 9:00–21:00</div>
 </div>
-<h1>Бесплатный осмотр<br>+ <em>консультация</em><br>врача сегодня</h1>
-<p class="hero-desc">Узнайте состояние ваших зубов — без оплаты и обязательств. Первичный осмотр бесплатно, план лечения не фиксируем. Стоматология «Твой Зубной» на Сиреневом бульваре.</p>
+<h1>Стоматология<br>на <em>Сиреневом</em><br>бульваре</h1>
+<p class="hero-desc">«Твой Зубной» в Измайлове. Лечим зубы, устанавливаем импланты и коронки. Обсудим план и стоимость до начала лечения.</p>
 </div>
 <div class="hero-slide" data-slide="1">
 <div class="hero-badge">
 <div class="hero-badge-dot"></div>
 <div class="hero-badge-text">Акция месяца</div>
 </div>
-<h1>Комплекс<br>профессиональной<br><em>гигиены</em> за 5 100 &#8381;</h1>
+<h1>Гигиена зубов<br><em>за 7 500 ₽</em></h1>
 <p class="hero-desc">Снятие зубного камня и налёта, полировка, фторирование. Улыбка станет заметно светлее уже после первого визита.</p>
 </div>
 <div class="hero-slide" data-slide="2">
@@ -681,7 +732,7 @@ footer{padding:36px 20px 100px}
 <div class="hero-badge-dot"></div>
 <div class="hero-badge-text">Акция месяца</div>
 </div>
-<h1>Импланты<br>которым<br>можно <em>доверять</em> — от 30 000 &#8381;</h1>
+<h1>Имплант <em>Dentium</em><br>за 40 000 ₽</h1>
 <p class="hero-desc">Dentium Super Line (Южная Корея) с гарантией. Установка под ключ — от диагностики до результата, без переплат и скрытых сумм.</p>
 </div>
 <div class="hero-dots">
@@ -690,7 +741,7 @@ footer{padding:36px 20px 100px}
 <button class="hero-dot" data-dot="2" aria-label="Слайд 3"></button>
 </div>
 <div class="hero-mobile-info">
-<div class="hero-mobile-chip">🦷 <b>Консультация</b>&nbsp;бесплатно</div>
+<div class="hero-mobile-chip">Сиреневый бульвар, 3к3</div>
 <div class="hero-mobile-chip">📍 Сиреневый бул., 3к3</div>
 </div>
 <div class="hero-btns">
@@ -702,17 +753,17 @@ footer{padding:36px 20px 100px}
 <!-- TICKER -->
 <div class="ticker-wrap">
 <div class="ticker-inner">
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Консультация бесплатно</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Имплант Dentium от 35 300 &#8381;</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Гигиена 5 100 &#8381;</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Съёмный протез от 35 000 &#8381;</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Лечение зубов от 6 500 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Имплант Dentium от 40 000 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Гигиена по акции 7 500 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Съёмный протез от 35 000 ₽</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Рейтинг 5.0 · 120 отзывов</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Качество лечения 96%</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Протезирование 100%</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Консультация бесплатно</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Имплант Dentium от 35 300 &#8381;</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Гигиена 5 100 &#8381;</span></div>
-<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Съёмный протез от 35 000 &#8381;</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Лечение зубов от 6 500 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Имплант Dentium от 40 000 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Гигиена по акции 7 500 ₽</span></div>
+<div class="ticker-item"><div class="t-dot"></div><span class="t-text">Съёмный протез от 35 000 ₽</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Рейтинг 5.0 · 120 отзывов</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Качество лечения 96%</span></div>
 <div class="ticker-item"><div class="t-dot"></div><span class="t-text">Протезирование 100%</span></div>
@@ -725,70 +776,70 @@ footer{padding:36px 20px 100px}
 <div class="s-eyebrow">Направления</div>
 <h2>Все виды <em>стоматологии</em><br>в одном месте</h2>
 </div>
-<a href="#" class="s-link">Все услуги и цены →</a>
+<a href="#promo" class="s-link">Смотреть акции →</a>
 </div>
 <div class="services-grid">
 <button onclick="openSvcModal('implant')" class="svc reveal reveal-d1">
 <div class="svc-icon">🦷</div>
 <div class="svc-name">Имплантация</div>
 <p class="svc-desc">Импланты Dentium Super Line. Восстановление зубов навсегда — без боли и долгих ожиданий.</p>
-<div class="svc-price">от 30 000 &#8381;</div>
+<div class="svc-price">от 40 000 ₽</div>
 </button>
 <button onclick="openSvcModal('prosthetics')" class="svc reveal reveal-d2">
 <div class="svc-icon">👑</div>
 <div class="svc-name">Протезирование</div>
-<p class="svc-desc">Коронки, виниры, вкладки, съёмные протезы. Высокое качество в кратчайшие сроки.</p>
-<div class="svc-price">от 18 000 &#8381;</div>
+<p class="svc-desc">Коронки, виниры, вкладки. Высокое качество в кратчайшие сроки.</p>
+<div class="svc-price">от 20 000 ₽</div>
 </button>
 <button onclick="openSvcModal('therapy')" class="svc reveal reveal-d3">
 <div class="svc-icon">💊</div>
 <div class="svc-name">Лечение зубов</div>
 <p class="svc-desc">Терапия, лечение кариеса, реставрация. Если зуб можно спасти — обязательно спасём.</p>
-<div class="svc-price">от 4 500 &#8381;</div>
+<div class="svc-price">от 6 500 ₽</div>
 </button>
 <button onclick="openSvcModal('surgery')" class="svc reveal reveal-d4">
 <div class="svc-icon">⚕️</div>
 <div class="svc-name">Хирургия</div>
 <p class="svc-desc">Удаление зубов под местной анестезией. Безболезненно, быстро, без осложнений.</p>
-<div class="svc-price">от 3 500 &#8381;</div>
+<div class="svc-price">от 4 500 ₽</div>
 </button>
 <button onclick="openSvcModal('hygiene')" class="svc reveal reveal-d1">
 <div class="svc-icon">✨</div>
 <div class="svc-name">Гигиена</div>
 <p class="svc-desc">Профессиональная чистка, снятие камня и налёта ультразвуком и фторирование.</p>
-<div class="svc-price">5 100 &#8381;</div>
+<div class="svc-price">от 8 100 ₽</div>
 </button>
 <button onclick="openSvcModal('diagnostics')" class="svc reveal reveal-d2">
 <div class="svc-icon">🔬</div>
 <div class="svc-name">Диагностика</div>
 <p class="svc-desc">Радиовизиограф, интраоральный сканер Shining 3D. Точная диагностика без лишнего.</p>
-<div class="svc-price">от 500 &#8381;</div>
+<div class="svc-price">от 500 ₽</div>
 </button>
 <button onclick="openSvcModal('whitening')" class="svc reveal reveal-d3">
 <div class="svc-icon">😁</div>
 <div class="svc-name">Отбеливание</div>
 <p class="svc-desc">Профессиональное отбеливание зубов. Эффект заметен сразу после первой процедуры.</p>
-<div class="svc-price">16 000 &#8381;</div>
+<div class="svc-price">16 000 ₽</div>
 </button>
-<button onclick="openSvcModal('consult')" class="svc reveal reveal-d4">
-<div class="svc-icon">💬</div>
-<div class="svc-name">Консультация</div>
-<p class="svc-desc">Первичный осмотр, план лечения и ответы на все вопросы. Без навязывания лишнего.</p>
-<div class="svc-price" style="color:var(--green);font-weight:600;">Бесплатно</div>
+<button onclick="openSvcModal('endo')" class="svc reveal reveal-d4">
+<div class="svc-icon">🦷</div>
+<div class="svc-name">Эндодонтическое лечение</div>
+<p class="svc-desc">Лечение одного корневого канала зуба.</p>
+<div class="svc-price">от 5 500 ₽</div>
 </button>
 </div>
 </section>
 <!-- МОДАЛЬНОЕ ОКНО УСЛУГИ -->
 <div class="svc-modal-overlay" id="svcModalOverlay" onclick="if(event.target===this)closeSvcModal()">
 <div class="svc-modal">
-<button class="svc-modal-close" onclick="closeSvcModal()">✕</button>
+<button class="svc-modal-close" aria-label="Закрыть" onclick="closeSvcModal()">✕</button>
 <div class="svc-modal-icon" id="modalIcon">🦷</div>
 <div class="svc-modal-eyebrow" id="modalEyebrow">Услуга</div>
 <h3 class="svc-modal-title" id="modalTitle">Название услуги</h3>
 <p class="svc-modal-desc" id="modalDesc">Описание услуги</p>
 <div class="svc-modal-includes" id="modalIncludes"></div>
 <div class="svc-modal-bottom">
-<div class="svc-modal-price" id="modalPrice">от 0 &#8381;</div>
+<div class="svc-modal-price" id="modalPrice">от 0 ₽</div>
 <div class="svc-modal-btns">
 <a href="https://n1067541.yclients.com" target="_blank" class="btn-primary">Записаться</a>
 <a href="tel:89859335251" class="btn-secondary" style="padding:14px 20px;border:1px solid var(--beige);">Позвонить</a>
@@ -924,7 +975,7 @@ footer{padding:36px 20px 100px}
 <!-- МОДАЛЬНОЕ ОКНО ВРАЧА -->
 <div class="doc-modal-overlay" id="docModalOverlay" onclick="if(event.target===this)closeDocModal()">
 <div class="doc-modal">
-<button class="svc-modal-close" onclick="closeDocModal()">✕</button>
+<button class="svc-modal-close" aria-label="Закрыть" onclick="closeDocModal()">✕</button>
 <div class="doc-modal-photo" id="docModalPhoto"></div>
 <div class="doc-modal-content">
 <div class="svc-modal-eyebrow" id="docModalSpec">Специализация</div>
@@ -948,7 +999,7 @@ footer{padding:36px 20px 100px}
 <div class="s-eyebrow">Наши работы</div>
 <h2>Результаты которые<br>видно <em>сразу</em></h2>
 </div>
-<a href="https://n1067541.yclients.com" target="_blank" class="s-link">Записаться на консультацию →</a>
+<a href="https://n1067541.yclients.com" target="_blank" class="s-link">Записаться на приём →</a>
 </div>
 <div class="cases-filters reveal">
 <button class="cases-filter-btn active" data-filter="all" onclick="filterCases('all',this)">Все работы</button>
@@ -1088,7 +1139,7 @@ footer{padding:36px 20px 100px}
 <!-- МОДАЛЬНОЕ ОКНО КЕЙСА -->
 <div class="svc-modal-overlay" id="caseModalOverlay" onclick="if(event.target===this)closeCaseModal()">
 <div class="case-modal">
-<button class="svc-modal-close" onclick="closeCaseModal()">✕</button>
+<button class="svc-modal-close" aria-label="Закрыть" onclick="closeCaseModal()">✕</button>
 <div class="case-modal-media" id="caseModalMedia"></div>
 <div class="case-modal-body">
 <div class="svc-modal-eyebrow" id="caseModalTag">Кейс</div>
@@ -1098,7 +1149,7 @@ footer{padding:36px 20px 100px}
 <div id="caseModalExtra"></div>
 <div class="svc-modal-bottom">
 <div class="svc-modal-btns">
-<a href="https://n1067541.yclients.com" target="_blank" class="btn-primary">Записаться на консультацию</a>
+<a href="https://n1067541.yclients.com" target="_blank" class="btn-primary">Записаться на приём</a>
 <a href="tel:89859335251" class="btn-secondary" style="padding:14px 20px;border:1px solid var(--beige);">Позвонить</a>
 </div>
 </div>
@@ -1113,7 +1164,7 @@ footer{padding:36px 20px 100px}
 <div class="s-eyebrow">Специальные предложения</div>
 <h2>Акции и <em>скидки</em></h2>
 </div>
-<a href="#" class="s-link">Все акции →</a>
+<a href="#services" class="s-link">Услуги и цены →</a>
 </div>
 <div class="promo-grid">
 <!-- АКЦИЯ МЕСЯЦА 1 — Имплант, тёмная карточка со счётчиком -->
@@ -1121,7 +1172,7 @@ footer{padding:36px 20px 100px}
 <div class="promo-label">🔥 Акция месяца</div>
 <div class="promo-name">Имплант Dentium (Южная Корея)</div>
 <p class="promo-desc">Установка под ключ — от диагностики до коронки. Без переплат, с гарантией.</p>
-<div class="promo-price">30 000 &#8381;</div>
+<div class="promo-price">40 000 ₽</div>
 <div class="promo-countdown">
 <span class="countdown-label">Осталось</span>
 <div class="countdown-unit"><span class="countdown-num" id="cd-d">07</span><span class="countdown-sub">дней</span></div>
@@ -1136,7 +1187,7 @@ footer{padding:36px 20px 100px}
 <div class="promo-label">🔥 Акция месяца</div>
 <div class="promo-name">Профессиональная гигиена</div>
 <p class="promo-desc">Ультразвук + Air Flow + полировка + фторирование. Улыбка светлее за один визит.</p>
-<div class="promo-price">5 100 &#8381;</div>
+<div class="promo-price">7 500 ₽</div>
 <div class="promo-countdown">
 <span class="countdown-label">Осталось</span>
 <div class="countdown-unit"><span class="countdown-num" id="cd-d2">07</span><span class="countdown-sub">дней</span></div>
@@ -1147,17 +1198,12 @@ footer{padding:36px 20px 100px}
 </div>
 </div>
 <!-- Постоянные акции -->
-<div class="promo-card reveal reveal-d3">
-<div class="promo-label">Постоянно</div>
-<div class="promo-name">Консультация</div>
-<p class="promo-desc">Первичный осмотр — бесплатно. Врач расскажет о состоянии зубов без навязывания лишнего.</p>
-<div class="promo-price" style="color:var(--green)">Бесплатно</div>
-</div>
+
 <div class="promo-card reveal reveal-d1">
 <div class="promo-label">Постоянно</div>
 <div class="promo-name">Съёмный протез</div>
 <p class="promo-desc">Полный съёмный протез высокого качества. Быстрое изготовление.</p>
-<div><span class="promo-price">35 000 &#8381;</span></div>
+<div><span class="promo-price">35 000 ₽</span></div>
 </div>
 </div>
 </section>
@@ -1262,7 +1308,7 @@ footer{padding:36px 20px 100px}
 <div class="cta-left">
 <div class="s-eyebrow" style="color:var(--taupe);margin-bottom:16px">Запись на приём</div>
 <h2>Запишитесь<br><em>сегодня</em></h2>
-<p style="margin-top:16px">Оставьте заявку — администратор перезвонит в течение 15 минут и подберёт удобное время. Первичная консультация бесплатна.</p>
+<p style="margin-top:16px">Оставьте заявку — администратор перезвонит в течение 15 минут и подберёт удобное время.</p>
 <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
 <a href="tel:89859335251" style="color:var(--taupe);text-decoration:none;font-size:18px;font-weight:500">+7 (985) 933-52-51</a>
 <a href="tel:84993671881" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:14px;font-weight:300">+7 (499) 367-18-81</a>
@@ -1276,7 +1322,7 @@ footer{padding:36px 20px 100px}
 </div>
 <select class="f-select">
 <option value="" disabled selected>Выберите услугу</option>
-<option>Консультация (бесплатно)</option>
+<option>Эндодонтическое лечение</option>
 <option>Имплантация</option>
 <option>Протезирование</option>
 <option>Лечение зубов</option>
@@ -1351,18 +1397,18 @@ footer{padding:36px 20px 100px}
 <div>
 <div class="fc-head">Услуги</div>
 <div class="fc-links">
-<a href="#">Имплантация</a>
-<a href="#">Протезирование</a>
-<a href="#">Лечение зубов</a>
-<a href="#">Гигиена</a>
-<a href="#">Хирургия</a>
+<a href="#services" onclick="openSvcModal('implant');return false">Имплантация</a>
+<a href="#services" onclick="openSvcModal('prosthetics');return false">Протезирование</a>
+<a href="#services" onclick="openSvcModal('therapy');return false">Лечение зубов</a>
+<a href="#services" onclick="openSvcModal('hygiene');return false">Гигиена</a>
+<a href="#services" onclick="openSvcModal('surgery');return false">Хирургия</a>
 </div>
 </div>
 <div>
 <div class="fc-head">Клиника</div>
 <div class="fc-links">
 <a href="#team">Врачи</a>
-<a href="#promo">Цены</a>
+<a href="#services">Цены</a>
 <a href="#promo">Акции</a>
 <a href="#reviews">Отзывы</a>
 </div>
@@ -1372,9 +1418,9 @@ footer{padding:36px 20px 100px}
 <div class="fc-links">
 <a href="tel:89859335251">+7 (985) 933-52-51</a>
 <a href="tel:84993671881">+7 (499) 367-18-81</a>
-<a href="#">Сиреневый бульвар, 3к3</a>
-<a href="#">Пн–Пт: 9:00–21:00</a>
-<a href="#">Вых: по записи</a>
+<a href="#contacts">Сиреневый бульвар, 3к3</a>
+<a href="#contacts">Пн–Пт: 9:00–21:00</a>
+<a href="#contacts">Вых: по записи</a>
 </div>
 </div>
 </div>
@@ -3428,50 +3474,50 @@ const svcData={
   implant:{
     icon:'🦷',eyebrow:'Имплантация',title:'Имплантация зубов',
     desc:'Восстановление зубов с помощью имплантов Dentium (Южная Корея) и Straumann. Надёжно, эстетично — без боли и долгих ожиданий.',
-    includes:['Внутрикостная имплантация Dentium — 30 000 &#8381;','Внутрикостная имплантация Straumann — 58 850 &#8381;','Синус-лифтинг открытый — 51 200 &#8381;','Костная пластика — от 23 550 &#8381;'],
-    price:'от 30 000 &#8381;'
+    includes:['Внутрикостная имплантация Dentium — 40 000 ₽','Внутрикостная имплантация Straumann — 58 850 ₽','Синус-лифтинг открытый — 51 200 ₽','Костная пластика — от 23 550 ₽'],
+    price:'от 40 000 ₽'
   },
   prosthetics:{
     icon:'👑',eyebrow:'Протезирование',title:'Протезирование зубов',
-    desc:'Коронки, виниры, вкладки и съёмные протезы. Изготовление высокого качества в кратчайшие сроки.',
-    includes:['Металокерамическая коронка — 18 000 &#8381;','Коронка диоксид циркония — 40 000 &#8381;','Коронка цельнокерамическая — 40 000 &#8381;','Полный съёмный протез (1 челюсть) — 35 000 &#8381;','Следите за акциями — цены обновляются'],
-    price:'от 18 000 &#8381;'
+    desc:'Коронки, виниры, вкладки. Изготовление высокого качества в кратчайшие сроки.',
+    includes:['Металлокерамическая коронка','Коронка диоксид циркония — 40 000 ₽','Коронка цельнокерамическая — 40 000 ₽','Полный съёмный протез (1 челюсть) — 35 000 ₽','Следите за акциями — цены обновляются'],
+    price:'от 20 000 ₽'
   },
   therapy:{
     icon:'💊',eyebrow:'Лечение зубов',title:'Терапевтическое лечение',
     desc:'Лечение кариеса и реставрация зубов современными материалами. Если зуб можно спасти — мы обязательно его спасём.',
-    includes:['Композитная пломба — от 5 500 &#8381;','Лечение одного канала — от 4 000 &#8381;','Восстановление зуба со стекловолоконным штифтом — 10 000 &#8381;','Восстановление зуба методом Icon — 6 000 &#8381;'],
-    price:'от 4 000 &#8381;'
+    includes:['Композитная пломба','Восстановление зуба со стекловолоконным штифтом — 10 000 ₽','Восстановление зуба методом Icon'],
+    price:'от 6 500 ₽'
   },
   surgery:{
     icon:'⚕️',eyebrow:'Хирургия',title:'Хирургическая стоматология',
     desc:'Удаление зубов и хирургические операции под местной анестезией. Безболезненно, быстро, без осложнений.',
-    includes:['Удаление зуба простое — от 3 500 &#8381;','Удаление зуба сложное — 6 350 &#8381;','Удаление зуба мудрости — 7 050 &#8381;','Удаление ретинированного зуба — 11 750 &#8381;'],
-    price:'от 3 500 &#8381;'
+    includes:['Удаление зуба простое — от 4 500 ₽','Удаление зуба сложное — 6 350 ₽','Удаление зуба мудрости — 7 050 ₽','Удаление ретинированного зуба — 11 750 ₽'],
+    price:'от 4 500 ₽'
   },
   hygiene:{
     icon:'✨',eyebrow:'Гигиена',title:'Профессиональная гигиена',
     desc:'Ультразвуковая и воздушно-абразивная чистка зубов от налёта и камня — над десной и под ней. Полировка и фторирование для крепкой эмали.',
     includes:['Очищение над и под десной','Ультразвуковые технологии','Полировка эмали','Фторирование для укрепления'],
-    price:'5 100 &#8381;'
+    price:'от 8 100 ₽'
   },
   diagnostics:{
     icon:'🔬',eyebrow:'Диагностика',title:'Диагностика',
     desc:'Радиовизиограф и интраоральный сканер Shining 3D. Точная диагностика без лишнего облучения.',
     includes:['Радиовизиография','Сканирование Shining 3D','Заключение врача','План дальнейшего лечения'],
-    price:'от 500 &#8381;'
+    price:'от 500 ₽'
   },
   whitening:{
     icon:'😁',eyebrow:'Отбеливание',title:'Отбеливание зубов',
     desc:'Hollywood Smile за один визит. Профессиональное отбеливание осветляет зубы на 6–10 тонов — безопасно, быстро, с долгосрочным эффектом. Результат виден сразу.',
     includes:['Подбор состава по типу эмали','Профессиональное отбеливание за 1 час','Эффект до 6–10 тонов светлее','Защитное покрытие после процедуры','Памятка по сохранению результата'],
-    price:'16 000 &#8381;'
+    price:'16 000 ₽'
   },
-  consult:{
-    icon:'💬',eyebrow:'Консультация',title:'Консультация',
-    desc:'Полный осмотр полости рта. Врач расскажет о состоянии зубов, даст рекомендации и ответит на все вопросы — без навязывания лишнего.',
-    includes:['Первичная консультация — бесплатно','Полный осмотр полости рта','Повторная с планом лечения и фиксированными ценами — 2 000 &#8381;'],
-    price:'Первичная бесплатно'
+  endo:{
+    icon:'🦷',eyebrow:'Эндодонтия',title:'Эндодонтическое лечение',
+    desc:'Лечение одного корневого канала зуба.',
+    includes:['Цена указана за один канал'],
+    price:'от 5 500 ₽'
   }
 };
 function openSvcModal(key){
